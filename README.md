@@ -11,14 +11,24 @@
   <a href="https://github.com/klubelar-org/Blastpad-soundboard/releases/latest"><b>⬇ Download the latest version</b></a>
 </p>
 
-Blastpad is a Windows soundboard that plays sounds through your microphone. The sounds are mixed with your voice, so people hear them in Discord, Microsoft Teams, R.E.P.O. and any other app with voice chat. You hear them in your headphones too.
+**Blastpad is a soundboard for Windows that plays sounds through your microphone.**
+
+Your sounds are mixed with your voice in real time, so everyone in your voice chat or game hears them as if they came from your mic. You hear them in your headphones too, and you can fire them with a hotkey without leaving the game.
 
 <p align="center">
   <img alt="Blastpad main window" src="assets/screenshot-main-en.png" width="820">
 </p>
 
+- **Works with any app that lets you choose a microphone:** voice chats, video calls and games.
+- **Your voice keeps flowing:** sounds play on top of it, with separate volumes for your voice, the sounds and your headphones.
+- **Global hotkeys** that work while a game is in front, plus "Stop all" and "Mute my voice".
+- **Easy library:** drag and drop MP3, WAV, OGG, FLAC or M4A, organise them in categories and even out their volume on import.
+- **Installer or portable version**, in English and Spanish.
+
+## How it works
+
 ```
-Your mic ──► Blastpad ──► CABLE Input ══► CABLE Output ──► Discord / Teams / game
+Your mic ──► Blastpad ──► CABLE Input ══► CABLE Output ──► voice chat / game
                ▲    │
    your sounds ┘    └──► your headphones (only the sounds, not your voice)
 ```
@@ -26,21 +36,22 @@ Your mic ──► Blastpad ──► CABLE Input ══► CABLE Output ──�
 Blastpad can't create a microphone on its own. It relies on **VB-Audio Virtual Cable**, a free program that adds a virtual audio cable with two ends:
 
 - **CABLE Input:** Blastpad sends your voice and the sounds here.
-- **CABLE Output:** Discord, Teams or the game uses this as if it were your microphone.
+- **CABLE Output:** your voice chat app or game uses this as if it were your microphone.
 
 ## Contents
 
-1. [Requirements](#requirements)
-2. [Install Blastpad](#1-install-blastpad)
-3. [Install VB-Audio Virtual Cable](#2-install-vb-audio-virtual-cable)
-4. [Set up Blastpad](#3-set-up-blastpad)
-5. [Set up Discord, Teams or R.E.P.O.](#4-set-up-discord-teams-or-repo)
-6. [Where to get sounds](#where-to-get-sounds)
-7. [Usage](#usage)
-8. [Troubleshooting](#troubleshooting)
-9. [Where your data is stored](#where-your-data-is-stored)
-10. [Feedback](#feedback)
-11. [License](#license)
+1. [How it works](#how-it-works)
+2. [Requirements](#requirements)
+3. [Install Blastpad](#1-install-blastpad)
+4. [Install VB-Audio Virtual Cable](#2-install-vb-audio-virtual-cable)
+5. [Set up Blastpad](#3-set-up-blastpad)
+6. [Set up your voice chat app or game](#4-set-up-your-voice-chat-app-or-game)
+7. [Where to get sounds](#where-to-get-sounds)
+8. [Usage](#usage)
+9. [Troubleshooting](#troubleshooting)
+10. [Where your data is stored](#where-your-data-is-stored)
+11. [Feedback](#feedback)
+12. [License](#license)
 
 ## Requirements
 
@@ -95,45 +106,19 @@ If you see **VB-Audio Virtual Cable not detected** at the top, go back to step 2
 
 The app is in English and Spanish. To switch, use **Settings → Language**.
 
-## 4. Set up Discord, Teams or R.E.P.O.
+## 4. Set up your voice chat app or game
 
-The rule is always the same: **choose "CABLE Output" as your microphone**. Don't choose your real mic: your voice already reaches the app through Blastpad.
+The rule is always the same: **choose "CABLE Output" as your microphone**. Don't choose your real mic: your voice already gets there through Blastpad.
 
-### Discord
+1. Open the audio or voice settings of your voice chat app or game.
+2. As the **microphone** (or input device), choose **CABLE Output (VB-Audio Virtual Cable)**.
+   - If there's no microphone option, make it the Windows default microphone: **Settings → System → Sound → Input → CABLE Output**.
+3. **Turn off voice processing** if the app has it: **noise suppression**, **echo cancellation** and **automatic gain control**. If you leave them on, the app may mistake the sounds for background noise and cut or mute them. If it can't be turned off completely, set it as low as possible.
+4. **Check the input mode:**
+   - With **voice activity**, turn off automatic sensitivity and lower the threshold, so the start of each sound isn't cut off.
+   - With **push-to-talk**, sounds are only sent while you hold the key down.
 
-1. Open **User Settings** (the gear next to your name) → **Voice & Video**.
-2. Under **Input Device**, choose **CABLE Output (VB-Audio Virtual Cable)**.
-3. In the voice processing options, turn off these three:
-   - **Noise Suppression** (Krisp): set it to "None".
-   - **Echo Cancellation**.
-   - **Automatic Gain Control**.
-
-   If you leave them on, Discord mistakes the sounds for background noise and cuts or mutes them.
-4. **Input Mode:**
-   - With **Voice Activity**, turn off "Automatically determine input sensitivity" and lower the threshold. That way the start of each sound isn't cut off.
-   - With **Push to Talk**, sounds are only heard while you hold the key down.
-
-### Microsoft Teams
-
-1. Open **Settings → Devices**.
-2. Under **Microphone**, choose **CABLE Output (VB-Audio Virtual Cable)**.
-3. Turn **noise suppression** off, or set it to low.
-
-If Teams doesn't turn it off completely, sounds may come through clipped.
-
-### R.E.P.O.
-
-1. In the game, open the audio settings and choose **CABLE Output (VB-Audio Virtual Cable)** as your microphone.
-2. If the game doesn't have that option, make it the Windows default microphone: **Settings → System → Sound → Input → CABLE Output**.
-3. If you use push-to-talk, sounds are only sent while you hold the key.
-
-Other players hear the sounds just like your voice.
-
-To play sounds without leaving the game, use [hotkeys](#hotkeys).
-
-### Other apps
-
-In any other app with voice chat (Zoom, Steam, other games…), choose **CABLE Output** as your microphone.
+Other people hear the sounds just like your voice. To play them without leaving a game, use [hotkeys](#hotkeys).
 
 ## Where to get sounds
 
@@ -234,7 +219,7 @@ In that window, `Esc` cancels and `Backspace` removes the hotkey.
 - Make sure the sound doesn't have **Preview (only me)** turned on.
 
 **Sounds arrive clipped or cut short.**
-- Turn off noise suppression, echo cancellation and automatic gain control in your voice app. See [Discord](#discord) or [Microsoft Teams](#microsoft-teams).
+- Turn off noise suppression, echo cancellation and automatic gain control in your voice chat app. See [step 4](#4-set-up-your-voice-chat-app-or-game).
 
 **My voice sounds robotic or choppy.**
 - Raise **Latency** to **Normal** or **Safe**.

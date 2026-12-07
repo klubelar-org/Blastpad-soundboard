@@ -11,14 +11,24 @@
   <a href="https://github.com/klubelar-org/Blastpad-soundboard/releases/latest"><b>⬇ Descargar la última versión</b></a>
 </p>
 
-Blastpad es una app para Windows que lanza sonidos por tu micrófono. Los sonidos se mezclan con tu voz y se oyen en Discord, Microsoft Teams, R.E.P.O. y cualquier otra app con chat de voz. Tú también los oyes en tus cascos.
+**Blastpad es una app para Windows que lanza sonidos por tu micrófono.**
+
+Tus sonidos se mezclan con tu voz en tiempo real, así que todos los que están en tu chat de voz o en tu partida los oyen como si salieran de tu micro. Tú también los oyes en tus cascos, y puedes lanzarlos con una tecla sin salir del juego.
 
 <p align="center">
   <img alt="Ventana principal de Blastpad" src="assets/screenshot-main-es.png" width="820">
 </p>
 
+- **Funciona con cualquier app que te deje elegir micrófono:** chats de voz, videollamadas y juegos.
+- **Tu voz sigue sonando:** los sonidos van por encima, con volúmenes separados para tu voz, los sonidos y tus cascos.
+- **Teclas rápidas globales** que funcionan con el juego en primer plano, además de «Parar todo» y «Silenciar mi voz».
+- **Biblioteca sencilla:** arrastra MP3, WAV, OGG, FLAC o M4A, ordénalos en categorías e iguala su volumen al importarlos.
+- **Instalador o versión portable**, en español y en inglés.
+
+## Cómo funciona
+
 ```
-Tu micro ──► Blastpad ──► CABLE Input ══► CABLE Output ──► Discord / Teams / juego
+Tu micro ──► Blastpad ──► CABLE Input ══► CABLE Output ──► chat de voz / juego
                ▲    │
    tus sonidos ┘    └──► tus cascos (solo los sonidos, no tu voz)
 ```
@@ -26,21 +36,22 @@ Tu micro ──► Blastpad ──► CABLE Input ══► CABLE Output ──�
 Blastpad no puede crear un micrófono por sí misma. Para eso usa **VB-Audio Virtual Cable**, un programa gratuito que crea un cable de audio virtual con dos extremos:
 
 - **CABLE Input:** Blastpad envía aquí tu voz y los sonidos.
-- **CABLE Output:** Discord, Teams o el juego lo usan como si fuera tu micrófono.
+- **CABLE Output:** tu app de chat de voz o el juego lo usan como si fuera tu micrófono.
 
 ## Contenido
 
-1. [Requisitos](#requisitos)
-2. [Instalar Blastpad](#1-instalar-blastpad)
-3. [Instalar VB-Audio Virtual Cable](#2-instalar-vb-audio-virtual-cable)
-4. [Configurar Blastpad](#3-configurar-blastpad)
-5. [Configurar Discord, Teams o R.E.P.O.](#4-configurar-discord-teams-o-repo)
-6. [Dónde conseguir sonidos](#dónde-conseguir-sonidos)
-7. [Uso](#uso)
-8. [Problemas frecuentes](#problemas-frecuentes)
-9. [Dónde se guardan tus datos](#dónde-se-guardan-tus-datos)
-10. [Sugerencias y errores](#sugerencias-y-errores)
-11. [Licencia](#licencia)
+1. [Cómo funciona](#cómo-funciona)
+2. [Requisitos](#requisitos)
+3. [Instalar Blastpad](#1-instalar-blastpad)
+4. [Instalar VB-Audio Virtual Cable](#2-instalar-vb-audio-virtual-cable)
+5. [Configurar Blastpad](#3-configurar-blastpad)
+6. [Configurar tu chat de voz o tu juego](#4-configurar-tu-chat-de-voz-o-tu-juego)
+7. [Dónde conseguir sonidos](#dónde-conseguir-sonidos)
+8. [Uso](#uso)
+9. [Problemas frecuentes](#problemas-frecuentes)
+10. [Dónde se guardan tus datos](#dónde-se-guardan-tus-datos)
+11. [Sugerencias y errores](#sugerencias-y-errores)
+12. [Licencia](#licencia)
 
 ## Requisitos
 
@@ -95,45 +106,19 @@ Si arriba aparece «VB-Audio Virtual Cable no detectado», vuelve al paso 2: com
 
 La app está en español y en inglés. Para cambiar de idioma, ve a **Ajustes → Idioma**.
 
-## 4. Configurar Discord, Teams o R.E.P.O.
+## 4. Configurar tu chat de voz o tu juego
 
 La regla es siempre la misma: **elige «CABLE Output» como micrófono**. No elijas tu micro real: tu voz ya llega a través de Blastpad.
 
-### Discord
+1. Abre los ajustes de audio o de voz de tu app de chat de voz o del juego.
+2. Como **micrófono** (o dispositivo de entrada), elige **CABLE Output (VB-Audio Virtual Cable)**.
+   - Si no hay opción de micrófono, ponlo como micrófono predeterminado de Windows: **Configuración → Sistema → Sonido → Entrada → CABLE Output**.
+3. **Desactiva el procesamiento de voz** si la app lo tiene: **supresión de ruido**, **cancelación de eco** y **control automático de ganancia**. Si los dejas activados, la app puede confundir los sonidos con ruido de fondo y recortarlos o silenciarlos. Si no se puede desactivar del todo, ponlo lo más bajo posible.
+4. **Revisa el modo de entrada:**
+   - Con **actividad de voz**, quita la sensibilidad automática y baja el umbral, para que no se corte el principio de los sonidos.
+   - Con **pulsar para hablar**, los sonidos solo se transmiten mientras mantienes pulsada la tecla.
 
-1. Abre **Ajustes de usuario** (engranaje junto a tu nombre) → **Voz y vídeo**.
-2. En **Dispositivo de entrada**, elige **CABLE Output (VB-Audio Virtual Cable)**.
-3. En el procesamiento de voz, desactiva estas tres opciones:
-   - **Supresión de ruido** (Krisp): ponla en «Ninguna».
-   - **Cancelación de eco**.
-   - **Control automático de ganancia**.
-
-   Si no las desactivas, Discord confunde los sonidos con ruido de fondo y los recorta o los silencia.
-4. **Modo de entrada:**
-   - Con **Actividad de voz**, quita «Determinar automáticamente la sensibilidad de entrada» y baja el umbral. Así no se corta el principio de los sonidos.
-   - Con **Pulsar para hablar**, los sonidos solo se oyen mientras mantienes pulsada la tecla.
-
-### Microsoft Teams
-
-1. Abre **Configuración → Dispositivos**.
-2. En **Micrófono**, elige **CABLE Output (VB-Audio Virtual Cable)**.
-3. Desactiva la **supresión de ruido**, o ponla en baja.
-
-Si Teams no la desactiva del todo, los sonidos pueden llegar recortados.
-
-### R.E.P.O.
-
-1. En el juego, abre los ajustes de audio y elige **CABLE Output (VB-Audio Virtual Cable)** como micrófono.
-2. Si el juego no tiene esa opción, ponlo como micrófono predeterminado de Windows: **Configuración → Sistema → Sonido → Entrada → CABLE Output**.
-3. Si usas «pulsar para hablar», los sonidos solo se transmiten mientras mantienes la tecla.
-
-Los demás jugadores oyen los sonidos igual que tu voz.
-
-Para lanzar sonidos sin salir del juego, usa las [teclas rápidas](#teclas-rápidas).
-
-### Otras apps
-
-En cualquier otra app con chat de voz (Zoom, Steam, otros juegos…), elige **CABLE Output** como micrófono.
+Los demás oyen los sonidos igual que tu voz. Para lanzarlos sin salir del juego, usa las [teclas rápidas](#teclas-rápidas).
 
 ## Dónde conseguir sonidos
 
@@ -234,7 +219,7 @@ Dentro de esa ventana, `Esc` cancela y `Retroceso` quita la tecla.
 - Comprueba que el sonido no tenga activado «Escuchar solo yo».
 
 **Los sonidos llegan cortados o a medias.**
-- Desactiva la supresión de ruido, la cancelación de eco y el control automático de ganancia de la app de voz. Mira [Discord](#discord) o [Microsoft Teams](#microsoft-teams).
+- Desactiva la supresión de ruido, la cancelación de eco y el control automático de ganancia de tu app de chat de voz. Mira el [paso 4](#4-configurar-tu-chat-de-voz-o-tu-juego).
 
 **Mi voz suena robótica o con cortes.**
 - Sube la **Latencia** a «Normal» o «Segura».

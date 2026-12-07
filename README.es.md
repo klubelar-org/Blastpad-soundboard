@@ -1,0 +1,293 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/blastpad-logo-dark-bg.svg">
+    <img alt="Blastpad" src="assets/blastpad-logo-light-bg.svg" height="80">
+  </picture>
+</p>
+
+<p align="center"><a href="README.md">English</a> · <b>Español</b></p>
+
+<p align="center">
+  <a href="https://github.com/klubelar-org/Blastpad-soundboard/releases/latest"><b>⬇ Descargar la última versión</b></a>
+</p>
+
+Blastpad es una app para Windows que lanza sonidos por tu micrófono. Los sonidos se mezclan con tu voz y se oyen en Discord, Microsoft Teams, R.E.P.O. y cualquier otra app con chat de voz. Tú también los oyes en tus cascos.
+
+<p align="center">
+  <img alt="Ventana principal de Blastpad" src="assets/screenshot-main-es.png" width="820">
+</p>
+
+```
+Tu micro ──► Blastpad ──► CABLE Input ══► CABLE Output ──► Discord / Teams / juego
+               ▲    │
+   tus sonidos ┘    └──► tus cascos (solo los sonidos, no tu voz)
+```
+
+Blastpad no puede crear un micrófono por sí misma. Para eso usa **VB-Audio Virtual Cable**, un programa gratuito que crea un cable de audio virtual con dos extremos:
+
+- **CABLE Input:** Blastpad envía aquí tu voz y los sonidos.
+- **CABLE Output:** Discord, Teams o el juego lo usan como si fuera tu micrófono.
+
+## Contenido
+
+1. [Requisitos](#requisitos)
+2. [Instalar Blastpad](#1-instalar-blastpad)
+3. [Instalar VB-Audio Virtual Cable](#2-instalar-vb-audio-virtual-cable)
+4. [Configurar Blastpad](#3-configurar-blastpad)
+5. [Configurar Discord, Teams o R.E.P.O.](#4-configurar-discord-teams-o-repo)
+6. [Dónde conseguir sonidos](#dónde-conseguir-sonidos)
+7. [Uso](#uso)
+8. [Problemas frecuentes](#problemas-frecuentes)
+9. [Dónde se guardan tus datos](#dónde-se-guardan-tus-datos)
+10. [Sugerencias y errores](#sugerencias-y-errores)
+11. [Licencia](#licencia)
+
+## Requisitos
+
+- Windows 10 u 11 de 64 bits.
+- [VB-Audio Virtual Cable](https://vb-audio.com/Cable/), que es gratuito.
+- Sonidos en MP3, WAV, OGG, FLAC o M4A.
+
+## 1. Instalar Blastpad
+
+Entra en la [última versión](https://github.com/klubelar-org/Blastpad-soundboard/releases/latest) y descarga uno de estos archivos:
+
+| Archivo | Qué es |
+|---|---|
+| `Blastpad-Setup-<versión>.exe` | **Instalador** (recomendado). No necesita permisos de administrador. Añade Blastpad al menú Inicio, te deja elegir el idioma, la carpeta de sonidos y si se inicia con Windows, y se desinstala desde la Configuración de Windows. |
+| `Blastpad-<versión>-portable.zip` | **Versión portable.** Descomprime el ZIP donde quieras (también en un USB) y abre `blastpad.exe`. Tus ajustes y sonidos se quedan dentro de esa carpeta. |
+
+Para actualizar, ejecuta el instalador nuevo encima del anterior o, en la versión portable, sustituye `blastpad.exe`. Tus sonidos y ajustes se conservan.
+
+> [!NOTE]
+> **¿Windows ha protegido tu PC?** Blastpad no tiene firma digital, así que Windows SmartScreen puede avisarte la primera vez que abras el instalador o la app. Pulsa **Más información** → **Ejecutar de todas formas**. Si quieres comprobar que la descarga está íntegra, compara su SHA-256 (`Get-FileHash <archivo>` en PowerShell) con el de `SHA256SUMS.txt` de la versión.
+
+## 2. Instalar VB-Audio Virtual Cable
+
+1. Descarga el paquete para Windows desde <https://vb-audio.com/Cable/>.
+2. Descomprime el ZIP en una carpeta.
+3. Haz clic derecho en `VBCABLE_Setup_x64.exe` → **Ejecutar como administrador** → **Install Driver**.
+4. **Reinicia el PC.**
+
+> [!IMPORTANT]
+> Al instalarlo, Windows a veces pone «CABLE Input» como salida de sonido predeterminada, y entonces dejas de oír el PC. Si te pasa:
+> 1. Ve a **Configuración → Sistema → Sonido**.
+> 2. En **Salida**, vuelve a elegir tus cascos o altavoces.
+
+## 3. Configurar Blastpad
+
+1. Abre Blastpad desde el menú Inicio (o `blastpad.exe` en la versión portable).
+2. Pulsa **Ajustes** (arriba a la derecha) y revisa los dispositivos:
+
+| Ajuste | Qué elegir |
+|---|---|
+| **Micrófono** | Tu micrófono real. Al hablar, la barra «Nivel del micro» debe moverse. |
+| **Salida al micro virtual** | **CABLE Input (VB-Audio Virtual Cable)**. Normalmente se elige solo y aparece la etiqueta «Detectado». |
+| **Mis cascos** | Tus cascos o altavoces, para que tú también oigas los sonidos. |
+
+Si conectas o desconectas unos cascos con la app abierta, pulsa **Actualizar**.
+
+Si arriba aparece «VB-Audio Virtual Cable no detectado», vuelve al paso 2: comprueba que lo instalaste como administrador y que reiniciaste el PC.
+
+<p align="center">
+  <img alt="Ajustes de Blastpad" src="assets/screenshot-settings-es.png" width="820">
+</p>
+
+La app está en español y en inglés. Para cambiar de idioma, ve a **Ajustes → Idioma**.
+
+## 4. Configurar Discord, Teams o R.E.P.O.
+
+La regla es siempre la misma: **elige «CABLE Output» como micrófono**. No elijas tu micro real: tu voz ya llega a través de Blastpad.
+
+### Discord
+
+1. Abre **Ajustes de usuario** (engranaje junto a tu nombre) → **Voz y vídeo**.
+2. En **Dispositivo de entrada**, elige **CABLE Output (VB-Audio Virtual Cable)**.
+3. En el procesamiento de voz, desactiva estas tres opciones:
+   - **Supresión de ruido** (Krisp): ponla en «Ninguna».
+   - **Cancelación de eco**.
+   - **Control automático de ganancia**.
+
+   Si no las desactivas, Discord confunde los sonidos con ruido de fondo y los recorta o los silencia.
+4. **Modo de entrada:**
+   - Con **Actividad de voz**, quita «Determinar automáticamente la sensibilidad de entrada» y baja el umbral. Así no se corta el principio de los sonidos.
+   - Con **Pulsar para hablar**, los sonidos solo se oyen mientras mantienes pulsada la tecla.
+
+### Microsoft Teams
+
+1. Abre **Configuración → Dispositivos**.
+2. En **Micrófono**, elige **CABLE Output (VB-Audio Virtual Cable)**.
+3. Desactiva la **supresión de ruido**, o ponla en baja.
+
+Si Teams no la desactiva del todo, los sonidos pueden llegar recortados.
+
+### R.E.P.O.
+
+1. En el juego, abre los ajustes de audio y elige **CABLE Output (VB-Audio Virtual Cable)** como micrófono.
+2. Si el juego no tiene esa opción, ponlo como micrófono predeterminado de Windows: **Configuración → Sistema → Sonido → Entrada → CABLE Output**.
+3. Si usas «pulsar para hablar», los sonidos solo se transmiten mientras mantienes la tecla.
+
+Los demás jugadores oyen los sonidos igual que tu voz.
+
+Para lanzar sonidos sin salir del juego, usa las [teclas rápidas](#teclas-rápidas).
+
+### Otras apps
+
+En cualquier otra app con chat de voz (Zoom, Steam, otros juegos…), elige **CABLE Output** como micrófono.
+
+## Dónde conseguir sonidos
+
+Blastpad no trae sonidos: añades los tuyos.
+
+Un buen sitio para encontrarlos es **[myinstants.com](https://www.myinstants.com)**, una colección enorme de memes y efectos de sonido cortos:
+
+1. Busca un sonido y abre su página.
+2. Pulsa **Download MP3**.
+3. En Blastpad, pulsa **Importar** o arrastra el MP3 sobre la ventana.
+
+También puedes usar cualquier archivo MP3, WAV, OGG, FLAC o M4A que ya tengas.
+
+> [!NOTE]
+> Los sonidos de esas webs son de sus autores. Comprueba que puedes usarlos y úsalos con responsabilidad.
+
+## Uso
+
+### Sonidos
+
+- **Importar sonidos:** pulsa **Importar** → **Archivos…**, o arrastra los archivos sobre la ventana. Se pueden importar varios a la vez.
+  - Blastpad guarda una copia en su carpeta de sonidos: puedes borrar o mover el original.
+  - **Importar** → **Carpeta…** importa una carpeta entera. Puedes conservarla como subcarpeta.
+  - Con **Igualar volumen al importar** activado (está así por defecto), los sonidos muy fuertes o muy flojos se ajustan para que suenen parecido.
+- **Carpeta de sonidos:** **Carpeta** la abre. Los audios que copies tú ahí se añaden al pulsar **Recargar** (`F5`).
+- **Reproducir:** haz clic en la tarjeta del sonido. Otro clic lo para.
+- **Opciones de cada sonido:** botón **⋯** de la tarjeta, o clic derecho. Puedes renombrarlo, asignarle tecla, cambiar volumen, color y categoría, o eliminarlo.
+  - **Escuchar solo yo:** el sonido suena en tus cascos pero los demás no lo oyen. Sirve para probarlo antes.
+- **Categorías:** el botón **+** de las pestañas crea una. Con clic derecho sobre una pestaña la renombras o la eliminas. Al eliminar una categoría, sus sonidos pasan a «Todos».
+- **Buscar:** `Ctrl+F`.
+
+### Barra inferior
+
+- **Mi voz:** volumen de tu voz en el micro virtual. El botón de la izquierda la silencia.
+- **Sonidos:** volumen de los sonidos para los demás.
+- **Mis cascos:** volumen de los sonidos en tus cascos. No afecta a lo que oyen los demás.
+- **Parar todo:** corta todos los sonidos.
+
+### Teclas rápidas
+
+Cada sonido puede tener su propia tecla:
+
+1. Abre el menú **⋯** del sonido → **Asignar tecla**.
+2. Pulsa la tecla o la combinación. Mientras la mantienes, se ve en pantalla (`Ctrl+Shift+…`).
+3. Al soltarla, queda guardada.
+
+Dentro de esa ventana, `Esc` cancela y `Retroceso` quita la tecla.
+
+**Atajos admitidos:**
+- Una tecla suelta: `F1`, `Num 1`, `Pausa`, `Insert`…
+- Una combinación: `Ctrl`, `Alt`, `Shift` o `Win` más una tecla, como `Ctrl+Shift+1`, `Alt+F2` o `Ctrl+Alt+Num 5`.
+
+**Atajos no admitidos:**
+- Letras, números, Espacio, Intro o Tab sin `Ctrl`, `Alt` o `Win`. Dejarías de poder escribirlos en el chat.
+- Los atajos que Windows reserva: `Alt+F4`, `Alt+Tab`, `Ctrl+Alt+Supr`, `F12` sola y casi todos los de `Win`.
+
+**Atajos repetidos:** si eliges una tecla que ya usa otro sonido, Blastpad te pregunta si quieres pasársela al nuevo.
+
+**Parar todo y Silenciar mi voz:**
+- Con la ventana de Blastpad delante, `Esc` para todos los sonidos y `F12` silencia tu voz.
+- Para usarlas desde un juego, asígnales una tecla en **Ajustes → Teclas rápidas → Cambiar**.
+
+**Cosas a tener en cuenta:**
+- **Las teclas funcionan aunque Blastpad esté minimizada o en la bandeja,** con el juego en primer plano. Si solo las quieres con la ventana delante, desactiva **Ajustes → General → Teclas activas dentro de juegos**.
+- **Una tecla asignada solo la recibe Blastpad.** Si asignas `F1`, el juego ya no recibe `F1`. Elige teclas que tu juego no use.
+- **Las teclas del teclado numérico** (`Num 0`–`Num 9`) solo funcionan con **Bloq Num** activado.
+- **Si otra app ya usa ese atajo,** Blastpad muestra un aviso y la tecla aparece en rojo en la tarjeta. Elige otra.
+
+### Ajustes de reproducción
+
+- **Latencia:** retraso con el que llega tu voz a los demás.
+  - Con «Baja · 10 ms» el retraso es menor, pero algunos equipos dan cortes.
+  - Si tu voz suena entrecortada, prueba «Normal» o «Segura».
+  - Debajo verás el retraso real de tu voz.
+- **Al lanzar otro sonido:**
+  - «Se mezclan»: el sonido nuevo suena a la vez que los anteriores.
+  - «Corta el anterior»: el nuevo detiene los que estaban sonando.
+
+### Bandeja del sistema e inicio con Windows
+
+- **Cerrar ventana:** con la X, Blastpad sigue funcionando junto al reloj (puede estar escondida bajo `^`), y tu voz y las teclas siguen activas. Para cerrarla del todo, haz clic derecho en su icono → **Salir**.
+  - Si prefieres que la X cierre la app, desactiva **Minimizar a la bandeja al cerrar**.
+- **Iniciar con Windows:** Blastpad se abre minimizada en la bandeja al encender el PC.
+  - Se guarda la ubicación de `blastpad.exe` en el momento de activarla. Si mueves la versión portable, desactívala y vuelve a activarla.
+- Si abres Blastpad cuando ya está en marcha, se muestra la ventana que ya estaba abierta.
+
+## Problemas frecuentes
+
+**No me oyen.**
+- **En la app de voz:** el micrófono debe ser **CABLE Output**.
+- **En Ajustes de Blastpad:**
+  - **Micrófono:** tu micro real. La barra de nivel debe moverse al hablar.
+  - **Salida al micro virtual:** CABLE Input.
+- **En la barra inferior:** tu voz no debe estar silenciada y el volumen de «Mi voz» no debe estar a 0.
+
+**Me oyen a mí, pero no los sonidos.**
+- Revisa el volumen de «Sonidos».
+- Comprueba que el sonido no tenga activado «Escuchar solo yo».
+
+**Los sonidos llegan cortados o a medias.**
+- Desactiva la supresión de ruido, la cancelación de eco y el control automático de ganancia de la app de voz. Mira [Discord](#discord) o [Microsoft Teams](#microsoft-teams).
+
+**Mi voz suena robótica o con cortes.**
+- Sube la **Latencia** a «Normal» o «Segura».
+- Si en Ajustes aparecen cortes de audio, cierra programas pesados o prueba otro puerto USB para los cascos.
+
+**No oigo los sonidos en mis cascos.**
+- Revisa **Mis cascos** en Ajustes y el volumen «Mis cascos» de la barra inferior.
+- Si desconectaste los cascos, vuelve a conectarlos y pulsa **Actualizar**.
+
+**Dejé de oír el PC al instalar VB-Cable.**
+- Windows cambió la salida predeterminada. Mira el aviso del [paso 2](#2-instalar-vb-audio-virtual-cable).
+
+**Las teclas no funcionan dentro del juego.**
+- Activa **Teclas activas dentro de juegos**.
+- Comprueba que la tecla no esté en rojo en la tarjeta. Si lo está, otra app ya la usa.
+- Para teclas `Num`, activa Bloq Num.
+- Si el juego se ejecuta como administrador, prueba a ejecutar también Blastpad como administrador.
+
+## Dónde se guardan tus datos
+
+| | Instalador | Portable |
+|---|---|---|
+| **Ajustes** (`config.json`) | Junto a `blastpad.exe`, por defecto en `%LOCALAPPDATA%\Programs\Blastpad` | Junto a `blastpad.exe` |
+| **Sonidos** | La carpeta que elegiste al instalar (por defecto `%APPDATA%\Blastpad\sounds`) | `sounds\`, junto a `blastpad.exe` |
+
+- `config.json` guarda dispositivos, volúmenes, ajustes, la biblioteca de sonidos y las teclas. Las teclas aparecen en texto legible, por ejemplo `"Ctrl+Shift+1"`.
+- Para cambiar de sitio tus sonidos, usa **Ajustes → Carpetas → Carpeta de sonidos → Cambiar…**. Blastpad te ofrece mover los que ya tienes.
+- Si Blastpad no puede escribir junto a `blastpad.exe` (por ejemplo, dentro de `C:\Program Files`), guarda los ajustes en `%APPDATA%\Blastpad` y te avisa.
+- Para hacer una copia de seguridad o llevártelo todo a otro PC, copia `config.json` y la carpeta de sonidos con Blastpad cerrada.
+- Al desinstalar nunca se borran tus sonidos ni `config.json`, por si vuelves a instalarlo.
+- Si `config.json` se daña, Blastpad lo guarda como `config.json.bak` y empieza con la configuración por defecto.
+
+Para abrir una carpeta como `%APPDATA%\Blastpad`, escribe la ruta en la barra de direcciones del Explorador.
+
+## Sugerencias y errores
+
+¿Has encontrado un error o tienes una idea? [Abre un issue](https://github.com/klubelar-org/Blastpad-soundboard/issues). Indica tu versión de Windows, qué hiciste y qué pasó. Puedes escribir en español.
+
+## Licencia
+
+Blastpad es gratuito, pero no es de código abierto. Se distribuye bajo la [PolyForm Strict License 1.0.0](LICENSE).
+
+En resumen:
+
+- **Puedes** usarlo para cualquier fin no comercial: uso personal, ocio, aprendizaje, proyectos de afición, o dentro de organizaciones sin ánimo de lucro, centros educativos o administraciones públicas.
+- **No puedes** distribuirlo ni modificarlo, ni crear obras derivadas a partir de él.
+- **No hay garantía:** se ofrece tal cual, y el autor no responde de los daños que pueda causar.
+
+Este resumen solo sirve de orientación: lo que vale es el texto de [`LICENSE`](LICENSE).
+
+### Créditos
+
+- [VB-Audio Virtual Cable](https://vb-audio.com/Cable/), de VB-Audio Software. Se instala por separado, con su propia licencia.
+- Fuentes [Inter](https://rsms.me/inter/) y [JetBrains Mono](https://www.jetbrains.com/lp/mono/), con licencia SIL Open Font License.
+- Iconos [Phosphor](https://phosphoricons.com/).
+- Blastpad está hecho con Rust y bibliotecas de código abierto. Sus licencias están en [`THIRD_PARTY_LICENSES.html`](THIRD_PARTY_LICENSES.html), que también va incluido con la app.

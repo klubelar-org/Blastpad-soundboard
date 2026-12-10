@@ -23,6 +23,7 @@ Your sounds are mixed with your voice in real time, so everyone in your voice ch
 - **Your voice keeps flowing:** sounds play on top of it, with separate volumes for your voice, the sounds and your headphones.
 - **Global hotkeys** that work while a game is in front, plus "Stop all" and "Mute my voice".
 - **Easy library:** drag and drop MP3, WAV, OGG, FLAC or M4A, organise them in categories and even out their volume on import.
+- **Blastpad Trim included:** trim, clean up and record audio, and save it straight to your library.
 - **Installer or portable version**, in English and Spanish.
 
 ## How it works
@@ -48,10 +49,11 @@ Blastpad can't create a microphone on its own. It relies on **VB-Audio Virtual C
 6. [Set up your voice chat app or game](#4-set-up-your-voice-chat-app-or-game)
 7. [Where to get sounds](#where-to-get-sounds)
 8. [Usage](#usage)
-9. [Troubleshooting](#troubleshooting)
-10. [Where your data is stored](#where-your-data-is-stored)
-11. [Feedback](#feedback)
-12. [License](#license)
+9. [Blastpad Trim](#blastpad-trim)
+10. [Troubleshooting](#troubleshooting)
+11. [Where your data is stored](#where-your-data-is-stored)
+12. [Feedback](#feedback)
+13. [License](#license)
 
 ## Requirements
 
@@ -65,10 +67,10 @@ Go to the [latest release](https://github.com/klubelar-org/Blastpad-soundboard/r
 
 | File | What it is |
 |---|---|
-| `Blastpad-Setup-<version>.exe` | **Installer** (recommended). No administrator rights needed. Adds Blastpad to the Start menu, lets you choose the language, the sounds folder and whether to start with Windows, and can be uninstalled from Windows Settings. |
-| `Blastpad-<version>-portable.zip` | **Portable version.** Extract the ZIP anywhere (even a USB stick) and run `blastpad.exe`. Your settings and sounds stay inside that folder. |
+| `Blastpad-Setup-<version>.exe` | **Installer** (recommended). No administrator rights needed. Adds Blastpad to the Start menu, lets you choose the language, the sounds folder and whether to start with Windows, and can be uninstalled from Windows Settings. [Blastpad Trim](#blastpad-trim) is an optional component, ticked by default. |
+| `Blastpad-<version>-portable.zip` | **Portable version.** Extract the ZIP anywhere (even a USB stick) and run `blastpad.exe`. It includes Blastpad Trim (`blastpad-trim.exe`). Your settings and sounds stay inside that folder. |
 
-To update, run the new installer over the old one, or replace `blastpad.exe` in the portable folder. Your sounds and settings are kept.
+To update, run the new installer over the old one, or replace `blastpad.exe` and `blastpad-trim.exe` in the portable folder. Your sounds and settings are kept.
 
 > [!NOTE]
 > **Windows protected your PC?** Blastpad isn't digitally signed, so Windows SmartScreen may warn you the first time you open the installer or the app. Click **More info** → **Run anyway**. If you want to check that the download is intact, compare its SHA-256 (`Get-FileHash <file>` in PowerShell) with the one in `SHA256SUMS.txt` from the release.
@@ -205,6 +207,46 @@ In that window, `Esc` cancels and `Backspace` removes the hotkey.
   - It remembers where `blastpad.exe` was when you turned the option on. If you move the portable version, turn the option off and on again.
 - If you open Blastpad while it's already running, the window that was already open comes to the front.
 
+## Blastpad Trim
+
+**Blastpad Trim** is an audio trimmer that comes with Blastpad. Use it to keep just the part of a sound you want, clean it up and save it straight to your sounds folder. It opens MP3, WAV, OGG, FLAC and M4A files up to 30 minutes long.
+
+<p align="center">
+  <img alt="Blastpad Trim" src="assets/screenshot-trim-en.png" width="820">
+</p>
+
+**Opening it**
+- **From Blastpad:** the **Blastpad Trim** card in the **Tools** column opens it empty. A sound's **⋯** menu → **Open in Blastpad Trim** opens it with that sound.
+- **On its own:** **Blastpad Trim** in the Start menu, or `blastpad-trim.exe` in the portable version. You can also drop an audio file onto its window.
+- If the card says **Download**, Blastpad Trim isn't installed. Run the installer again and tick **Blastpad Trim**.
+
+**Editing**
+- Drag on the waveform to select a part, then **Keep only the selection** or **Delete selection** (`Del`).
+  - Cuts in the middle are smoothed automatically so you won't hear clicks.
+  - Removed parts can be brought back with **Restore**.
+- **Remove silence** at the start and the end, and also in the middle if you tick **Also silence in the middle**.
+- **Normalize to −1 dB**, and add a **Fade in** and a **Fade out**.
+- **Listen** with `Space`:
+  - **My headphones:** only you can hear it.
+  - **Through the mic:** it plays through the virtual cable, the way your voice chat or game will hear it.
+- `Ctrl+Z` and `Ctrl+Y` undo and redo. Your original file is never changed.
+
+**Saving**
+- **Save to Blastpad** (`Ctrl+S`) saves it as a WAV in your sounds folder. When you go back to Blastpad, it's already there; if not, click **Reload** (`F5`).
+- **Save as…** saves it anywhere else.
+
+**Recording what's playing on your PC**
+1. Click **Record**. In **Record from**, choose the output you want to record. By default it's the one Windows uses.
+2. Click **Start** and play what you want to record.
+   - **Stop** pauses the recording.
+   - **Start** carries on with the same recording.
+3. Click **Finish**: the recording opens in the trimmer, ready to cut and save. **Discard** throws it away.
+
+Recordings can be up to 10 minutes long. Some protected content can't be recorded and comes out silent.
+
+> [!NOTE]
+> What you record belongs to its authors. Check that you're allowed to use it, and use it responsibly.
+
 ## Troubleshooting
 
 **Nobody can hear me.**
@@ -244,12 +286,13 @@ In that window, `Esc` cancels and `Backspace` removes the hotkey.
 |---|---|---|
 | **Settings** (`config.json`) | Next to `blastpad.exe`, by default in `%LOCALAPPDATA%\Programs\Blastpad` | Next to `blastpad.exe` |
 | **Sounds** | The folder you chose when installing (by default `%APPDATA%\Blastpad\sounds`) | `sounds\`, next to `blastpad.exe` |
+| **Blastpad Trim preferences** (`trim.json`) | Next to `blastpad-trim.exe` | Next to `blastpad-trim.exe` |
 
 - `config.json` stores devices, volumes, settings, the sound library and hotkeys. Hotkeys are readable text, for example `"Ctrl+Shift+1"`.
 - To move your sounds, use **Settings → Folders → Sounds folder → Change…**. Blastpad offers to move the ones you already have.
 - If Blastpad can't write next to `blastpad.exe` (for example, inside `C:\Program Files`), it saves its settings in `%APPDATA%\Blastpad` and tells you.
 - To back up everything or take it to another PC, copy `config.json` and the sounds folder while Blastpad is closed.
-- Uninstalling never deletes your sounds or `config.json`, in case you reinstall.
+- Uninstalling never deletes your sounds, `config.json` or `trim.json`, in case you reinstall.
 - If `config.json` gets damaged, Blastpad keeps it as `config.json.bak` and starts with the default settings.
 
 To open a folder such as `%APPDATA%\Blastpad`, type the path into File Explorer's address bar.
